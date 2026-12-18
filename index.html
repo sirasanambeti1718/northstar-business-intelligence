@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northstar | Business Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">N</div>
+      <div><div class="brand-name">northstar</div><div class="brand-sub">INTELLIGENCE SUITE</div></div>
+    </div>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav>
+      <a class="nav-item active" href="#"><span class="nav-icon">▦</span> Overview</a>
+      <a class="nav-item" href="#performance"><span class="nav-icon">◫</span> Performance</a>
+      <a class="nav-item" href="#explorer"><span class="nav-icon">⌕</span> Data explorer</a>
+      <a class="nav-item" href="#definitions"><span class="nav-icon">ⓘ</span> Metric guide</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="status-card"><span class="status-dot"></span><div><strong>Demo environment</strong><small>Sample business data</small></div></div>
+      <div class="profile"><div class="avatar">BI</div><div><strong>Analytics workspace</strong><small>Business intelligence</small></div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb">Workspace <span>/</span> <strong>Overview</strong></div>
+      <div class="top-actions"><span class="live-indicator"><i></i> Data refreshed</span><button class="icon-button" id="resetBtn" title="Reset filters">↺</button><div class="avatar small">BI</div></div>
+    </header>
+
+    <section class="page-heading">
+      <div><div class="eyebrow">BUSINESS PERFORMANCE</div><h1>Good morning, team.</h1><p>Here’s what’s happening across your business.</p></div>
+      <div class="heading-right"><span class="period-label">REPORTING PERIOD</span><strong id="periodText">Jan – Dec 2025</strong></div>
+    </section>
+
+    <section class="filter-bar" aria-label="Dashboard filters">
+      <div class="filter-title"><span class="filter-symbol">☷</span> Filters</div>
+      <label>Region<select id="regionFilter"><option>All</option></select></label>
+      <label>Category<select id="categoryFilter"><option>All</option></select></label>
+      <label>From<input type="month" id="startFilter"></label>
+      <label>To<input type="month" id="endFilter"></label>
+      <button class="clear-button" id="clearFilters">Clear all</button>
+    </section>
+
+    <section class="kpi-grid" id="kpis">
+      <article class="kpi-card"><div class="kpi-top"><span>Total revenue</span><span class="kpi-icon purple">$</span></div><div class="kpi-value" id="revenueKpi">$—</div><div class="kpi-foot"><span class="trend positive" id="revenueTrend">—</span><span>vs. prior period</span></div></article>
+      <article class="kpi-card"><div class="kpi-top"><span>Orders</span><span class="kpi-icon blue">▤</span></div><div class="kpi-value" id="ordersKpi">—</div><div class="kpi-foot"><span class="trend positive" id="ordersTrend">—</span><span>vs. prior period</span></div></article>
+      <article class="kpi-card"><div class="kpi-top"><span>Customers</span><span class="kpi-icon green">♙</span></div><div class="kpi-value" id="customersKpi">—</div><div class="kpi-foot"><span class="muted">Distinct customers in view</span></div></article>
+      <article class="kpi-card"><div class="kpi-top"><span>Average order value</span><span class="kpi-icon amber">↗</span></div><div class="kpi-value" id="aovKpi">$—</div><div class="kpi-foot"><span class="muted">Revenue ÷ orders</span></div></article>
+    </section>
+
+    <section class="content-grid" id="performance">
+      <article class="panel revenue-panel">
+        <div class="panel-heading"><div><h2>Revenue over time</h2><p>Monthly revenue performance</p></div><span class="panel-tag">TREND</span></div>
+        <div class="chart-wrap"><canvas id="revenueChart" aria-label="Monthly revenue chart"></canvas></div>
+      </article>
+      <article class="panel">
+        <div class="panel-heading"><div><h2>Revenue by category</h2><p>Contribution to total revenue</p></div><span class="panel-tag">MIX</span></div>
+        <div class="chart-wrap doughnut-wrap"><canvas id="categoryChart" aria-label="Revenue by category chart"></canvas></div>
+        <div class="legend-list" id="categoryLegend"></div>
+      </article>
+    </section>
+
+    <section class="content-grid lower-grid">
+      <article class="panel" id="explorer">
+        <div class="panel-heading"><div><h2>Regional performance</h2><p>Revenue and order volume by region</p></div><span class="panel-tag">REGIONS</span></div>
+        <div class="chart-wrap bar-wrap"><canvas id="regionChart" aria-label="Regional performance chart"></canvas></div>
+      </article>
+      <article class="panel insight-panel">
+        <div class="panel-heading"><div><h2>Performance snapshot</h2><p>Signals from the selected data</p></div><span class="panel-tag">INSIGHTS</span></div>
+        <div class="insight-item"><div class="insight-icon violet">↗</div><div><strong id="topCategory">—</strong><p>Top revenue category</p></div></div>
+        <div class="insight-item"><div class="insight-icon teal">◎</div><div><strong id="topRegion">—</strong><p>Leading region by revenue</p></div></div>
+        <div class="insight-item"><div class="insight-icon orange">▥</div><div><strong id="bestMonth">—</strong><p>Highest revenue month</p></div></div>
+        <div class="insight-note"><strong>Reading the numbers</strong><p>Use the filters above to explore how revenue, order volume, and customer activity change across categories and regions.</p></div>
+      </article>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="panel-heading table-heading"><div><h2>Data explorer</h2><p>Underlying monthly business records</p></div><div class="table-tools"><input id="tableSearch" type="search" placeholder="Search region or category…" aria-label="Search records"><button class="export-button" id="exportBtn">↓ Export CSV</button></div></div>
+      <div class="table-scroll"><table><thead><tr><th>Month</th><th>Region</th><th>Category</th><th class="num">Revenue</th><th class="num">Orders</th><th class="num">Customers</th><th class="num">Units</th></tr></thead><tbody id="recordsBody"></tbody></table></div>
+      <div class="table-footer"><span id="recordCount">Showing 0 records</span><span>Demo data · USD</span></div>
+    </section>
+
+    <section class="panel definitions-panel" id="definitions">
+      <div class="panel-heading"><div><h2>Metric guide</h2><p>Definitions behind the dashboard calculations</p></div><span class="panel-tag">METHODOLOGY</span></div>
+      <div class="definition-grid">
+        <div><strong>Total revenue</strong><p>Sum of revenue across records included by the active filters.</p></div>
+        <div><strong>Average order value</strong><p>Total revenue divided by the number of orders in the selected view.</p></div>
+        <div><strong>Customer count</strong><p>Sum of monthly customer counts in this illustrative dataset; not a deduplicated lifetime customer count.</p></div>
+        <div><strong>Period comparison</strong><p>Compares the selected range with the immediately preceding range of equal length when sufficient data is available.</p></div>
+      </div>
+    </section>
+    <footer>Northstar Intelligence Suite <span>·</span> Portfolio demonstration built with Flask, SQL-style data workflows, JavaScript and Chart.js.</footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
