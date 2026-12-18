@@ -1,35 +1,79 @@
-# Northstar — Business Performance Intelligence Platform
+# Northstar – Business Performance Dashboard
 
-A portfolio demonstration of a business-facing analytics web application built with Flask, Python, SQL-style data concepts, JavaScript, and Chart.js.
+I built this project to explore how business performance data can be presented in a simple dashboard that people can actually use.
 
-## Features
-- Responsive dashboard layout with executive KPI cards
-- Interactive monthly revenue trend, category mix, and regional comparison charts
-- Region, category, and date-range filters
-- Searchable data explorer and CSV export
-- Metric guide explaining the calculations
-- Flask JSON endpoints for dashboard data and filter metadata
-- Synthetic sample data (not real company or customer information)
+The dashboard works with monthly sample data and provides a view of revenue, orders, customers and units across different regions and business categories.
 
-## Run locally
+### What it does
 
-1. Install Python 3.9+.
-2. Create and activate a virtual environment:
-   - macOS/Linux: `python -m venv .venv && source .venv/bin/activate`
-   - Windows PowerShell: `python -m venv .venv; .\.venv\Scripts\Activate.ps1`
-3. Install dependencies: `pip install -r requirements.txt`
-4. Start the app: `python app.py`
-5. Open `http://127.0.0.1:5000`.
+- Shows key figures for revenue, orders, customers and average order value.
+- Tracks monthly revenue.
+- Compares revenue across regions and categories.
+- Allows users to filter results by region, category and date range.
+- Includes a searchable table with the underlying records.
+- Allows filtered records to be exported as a CSV file.
+- Provides a short guide explaining the metrics used in the dashboard.
 
-The chart library and web fonts are loaded from public CDNs, so an internet connection is required for those assets. The Flask app and sample data run locally.
+### How it works
 
-## Project structure
+The application is built with Python and Flask. Flask reads the CSV file and provides the records through API endpoints. JavaScript uses that data to update the dashboard, calculate the displayed figures and render the charts.
 
-- `app.py` — Flask routes and JSON API
-- `templates/index.html` — application structure
-- `static/styles.css` — responsive UI styling
-- `static/app.js` — filters, charts, KPI calculations, table search, CSV export
-- `data/business_performance.csv` — synthetic demo dataset
+The interface is built with HTML and CSS, with Chart.js used for the visualizations.
 
-## Portfolio notes
-This is an independent demonstration project. The sample dataset is synthetic and the project should be described as a portfolio build, not as production work for a prior employer. Before publishing, add your own screenshots, a short walkthrough, and any enhancements you personally implement.
+### Technologies
+
+- Python
+- Flask
+- JavaScript
+- HTML5 and CSS3
+- Chart.js
+- CSV
+
+### Project structure
+
+```text
+northstar-business-intelligence/
+│
+├── app.py
+├── requirements.txt
+│
+├── data/
+│   └── business_performance.csv
+│
+├── templates/
+│   └── index.html
+│
+└── static/
+    ├── app.js
+    └── styles.css
+```
+
+### Run locally
+
+1. Install Python.
+2. Download or clone this repository.
+3. Open the project folder in a terminal.
+4. Install the required packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+5. Start the application:
+
+```bash
+python app.py
+```
+
+6. Open `http://127.0.0.1:5000` in your browser.
+
+### About the data
+
+The project uses synthetic sample data created for demonstration purposes. It does not contain real customer or company information.
+
+This is an independent portfolio project, built to demonstrate my work with Python, Flask, data handling and dashboard development.
+
+### Links
+
+- **Live dashboard:** https://northstar-business-intelligence.onrender.com
+- **Source code:** https://github.com/sirasanambeti1718/northstar-business-intelligence
